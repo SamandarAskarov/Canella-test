@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canella — Cozy Café Tashkent | 24/7</title>
+  <meta name="description" content="Canella — Toshkentdagi eng qulay kafe. 24/7 ochiq, terassa, qahva, nonushta va romantik muhit. Mirzo Ulug'bek, Toshkent."/>
+  <meta name="keywords" content="canella cafe tashkent, cozy cafe tashkent, 24/7 cafe tashkent, coffee tashkent, terrace cafe uzbekistan"/>
+  <meta property="og:title" content="Canella Café — Tashkent"/>
+  <meta property="og:description" content="A warm place open around the clock. Coffee, breakfast, terrace, and calm."/>
+  <meta property="og:type" content="restaurant"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:   { DEFAULT:'#F7F0E6', dark:'#EDE3D3', deep:'#DDD0BC' },
+            latte:   { DEFAULT:'#C8A882', light:'#DFC4A0', dark:'#A8845C' },
+            espresso:{ DEFAULT:'#3D2B1F', light:'#5C4033', dark:'#261810' },
+            mist:    { DEFAULT:'#E8E0D4' },
+            warm:    { DEFAULT:'#F2E8D8' },
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body:    ['Jost', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --cream: #F7F0E6;
+      --latte: #C8A882;
+      --espresso: #3D2B1F;
+      --mist: #E8E0D4;
+      --warm: #F2E8D8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #F7F0E6;
+      color: #3D2B1F;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    #cursor {
+      width: 12px; height: 12px;
+      background: var(--latte);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: multiply;
+    }
+    #cursor.hover { width: 36px; height: 36px; background: rgba(200,168,130,0.35); }
+
+    /* Grain texture overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9998; opacity: 0.5;
+    }
+
+    /* Navbar */
+    #nav {
+      transition: all 0.5s ease;
+      background: transparent;
+    }
+    #nav.scrolled {
+      background: rgba(247,240,230,0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(200,168,130,0.2);
+    }
+
+    /* Soft link style */
+    .nav-link {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      opacity: 0.6;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+    .nav-link:hover { opacity: 1; }
+
+    /* Lang buttons */
+    .lang-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: none; border: none;
+      color: var(--espresso); opacity: 0.4;
+      cursor: none; padding: 2px 6px;
+      transition: opacity 0.25s;
+    }
+    .lang-btn.active { opacity: 1; font-weight: 500; }
+    .lang-btn:hover { opacity: 0.8; }
+    .lang-sep { color: var(--latte); opacity: 0.5; font-size: 0.6rem; }
+
+    /* ── HERO */
+    .hero-section {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #F7F0E6 0%, #EDE3D3 40%, #E8DCC8 100%);
+      position: relative; overflow: hidden;
+    }
+
+    /* Organic blob shapes */
+    .blob {
+      position: absolute;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      animation: blobFloat 12s ease-in-out infinite;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #D4B896; top: -100px; right: -80px; animation-delay: 0s; }
+    .blob-2 { width: 350px; height: 350px; background: #C8A882; bottom: 0; left: -60px; animation-delay: -4s; }
+    .blob-3 { width: 250px; height: 250px; background: #E8CFA8; top: 50%; left: 40%; animation-delay: -8s; }
+    @keyframes blobFloat {
+      0%,100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; transform: translate(0,0) scale(1); }
+      33%      { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; transform: translate(10px,-15px) scale(1.03); }
+      66%      { border-radius: 70% 30% 50% 50% / 40% 70% 30% 60%; transform: translate(-8px,10px) scale(0.97); }
+    }
+
+    /* Reveal animations */
+    .fade-up    { opacity:0; transform:translateY(36px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .fade-up.on { opacity:1; transform:translateY(0); }
+    .fade-in    { opacity:0; transition: opacity 1.1s ease; }
+    .fade-in.on { opacity:1; }
+    .slide-left    { opacity:0; transform:translateX(-30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .slide-left.on { opacity:1; transform:translateX(0); }
+    .slide-right    { opacity:0; transform:translateX(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .slide-right.on { opacity:1; transform:translateX(0); }
+
+    /* Stagger */
+    .d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
+    .d4 { transition-delay:.4s } .d5 { transition-delay:.5s } .d6 { transition-delay:.6s }
+    .d7 { transition-delay:.7s } .d8 { transition-delay:.8s }
+
+    /* CTA Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--espresso); color: var(--cream);
+      padding: 14px 36px; border-radius: 50px;
+      border: none; text-decoration: none;
+      transition: all 0.4s ease; cursor: none;
+    }
+    .btn-primary:hover { background: #5C4033; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,43,31,0.18); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+      background: transparent; color: var(--espresso);
+      padding: 13px 35px; border-radius: 50px;
+      border: 1px solid rgba(61,43,31,0.25);
+      text-decoration: none;
+      transition: all 0.4s ease; cursor: none;
+    }
+    .btn-ghost:hover { border-color: var(--espresso); background: rgba(61,43,31,0.04); transform: translateY(-2px); }
+
+    /* Section label */
+    .label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--latte);
+    }
+
+    /* Divider line */
+    .soft-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(200,168,130,0.4), transparent); }
+
+    /* Menu list item */
+    .menu-item {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(200,168,130,0.2);
+      transition: all 0.3s ease;
+      cursor: none;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover .menu-dots { opacity: 1; }
+    .menu-item:hover .menu-name { color: #5C4033; }
+    .menu-dots {
+      flex: 1; height: 1px; margin: 0 16px; margin-bottom: 4px;
+      background: repeating-linear-gradient(90deg, rgba(200,168,130,0.4) 0px, rgba(200,168,130,0.4) 4px, transparent 4px, transparent 10px);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .menu-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; }
+    .menu-sub  { font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.05em; opacity: 0.5; margin-top: 2px; }
+    .menu-price{ font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 500; color: var(--latte); flex-shrink: 0; }
+
+    /* Perfect-for cards */
+    .pfcard {
+      background: rgba(247,240,230,0.7);
+      border: 1px solid rgba(200,168,130,0.25);
+      border-radius: 24px;
+      padding: 32px 28px;
+      transition: all 0.4s ease; cursor: none;
+      backdrop-filter: blur(8px);
+    }
+    .pfcard:hover { background: rgba(247,240,230,0.95); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(61,43,31,0.08); border-color: rgba(200,168,130,0.5); }
+
+    /* Review card */
+    .review-slide { min-width: 100%; padding: 0 8px; box-sizing: border-box; }
+    .review-inner {
+      background: rgba(247,240,230,0.8);
+      border: 1px solid rgba(200,168,130,0.2);
+      border-radius: 28px;
+      padding: 40px 44px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Slider */
+    #reviews-track { display: flex; transition: transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+
+    /* Open 24/7 */
+    .always-section {
+      background: var(--espresso);
+      position: relative; overflow: hidden;
+    }
+    .always-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(200,168,130,0.12) 0%, transparent 65%),
+                  radial-gradient(ellipse at 80% 20%, rgba(200,168,130,0.08) 0%, transparent 50%);
+    }
+
+    /* Floating time display */
+    .time-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 14vw, 11rem);
+      font-weight: 300;
+      color: rgba(200,168,130,0.12);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      user-select: none; pointer-events: none;
+      position: absolute;
+      white-space: nowrap;
+    }
+
+    /* Scroll hint */
+    .scroll-hint { animation: scrollHint 2s ease-in-out infinite; }
+    @keyframes scrollHint {
+      0%,100% { transform: translateY(0); opacity: 0.5; }
+      50%      { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* Atmosphere visuals */
+    .atm-frame {
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    .atm-large { aspect-ratio: 3/4; }
+    .atm-small { aspect-ratio: 4/3; }
+
+    /* Coffee ring decoration */
+    .coffee-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200,168,130,0.3);
+    }
+
+    /* Location section */
+    .map-wrap {
+      border-radius: 28px; overflow: hidden;
+      border: 1px solid rgba(200,168,130,0.25);
+    }
+
+    /* Social icon */
+    .soc {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(61,43,31,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(61,43,31,0.5);
+      transition: all 0.3s ease; cursor: none;
+      text-decoration: none;
+    }
+    .soc:hover { border-color: var(--espresso); color: var(--espresso); transform: translateY(-3px); }
+
+    /* Mobile menu */
+    #mob-menu { display: none; }
+    #mob-menu.open { display: flex; }
+
+    /* Star */
+    .star { color: var(--latte); }
+
+    /* Quote mark */
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem; line-height: 0.5;
+      color: rgba(200,168,130,0.2);
+      font-style: italic;
+    }
+
+    /* Subtle pattern bg for atmosphere section */
+    .patterned {
+      background-color: #EDE3D3;
+      background-image: radial-gradient(circle, rgba(200,168,130,0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Number accent */
+    .big-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300;
+      color: rgba(200,168,130,0.15);
+      line-height: 1; user-select: none;
+      position: absolute;
+    }
+
+    /* Review dots */
+    .rdot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(200,168,130,0.3);
+      transition: all 0.3s ease; cursor: none;
+    }
+    .rdot.active { width: 24px; border-radius: 4px; background: var(--latte); }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+
+<!-- ══════════════════════════════════════ NAVBAR -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 py-5 px-6 md:px-14">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex flex-col leading-none cursor-none" aria-label="Canella Café">
+      <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:500; letter-spacing:0.12em; color:var(--espresso);">CANELLA</span>
+      <span class="label" style="letter-spacing:0.3em; font-size:0.52rem;">café · tashkent</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-10">
+      <a href="#atmosphere" class="nav-link" data-uz="Muhit" data-ru="Атмосфера" data-en="Ambiance">Muhit</a>
+      <a href="#menu" class="nav-link" data-uz="Menyu" data-ru="Меню" data-en="Menu">Menyu</a>
+      <a href="#reviews" class="nav-link" data-uz="Sharhlar" data-ru="Отзывы" data-en="Reviews">Sharhlar</a>
+      <a href="#location" class="nav-link" data-uz="Manzil" data-ru="Адрес" data-en="Location">Manzil</a>
+    </div>
+
+    <!-- Right: lang + reserve -->
+    <div class="hidden md:flex items-center gap-8">
+      <div class="flex items-center gap-1">
+        <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="tel:+998900000000" class="btn-primary" style="padding:10px 26px; font-size:0.65rem;">
+        <span data-uz="Band qilish" data-ru="Забронировать" data-en="Reserve">Band qilish</span>
+      </a>
+    </div>
+
+    <!-- Mobile right -->
+    <div class="flex md:hidden items-center gap-4">
+      <div class="flex items-center gap-1">
+        <button class="lang-btn active" onclick="setLang('uz')" style="font-size:0.6rem;">UZ</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" onclick="setLang('ru')" style="font-size:0.6rem;">RU</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" onclick="setLang('en')" style="font-size:0.6rem;">EN</button>
+      </div>
+      <button onclick="toggleMob()" class="p-2 cursor-none" style="color:var(--espresso);">
+        <svg id="ham" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mob-menu" class="flex-col gap-5 mt-5 pb-5 border-t pt-5 px-2" style="border-color:rgba(200,168,130,0.3);">
+    <a href="#atmosphere" class="nav-link block py-1 opacity-70" data-uz="Muhit" data-ru="Атмосфера" data-en="Ambiance" onclick="toggleMob()">Muhit</a>
+    <a href="#menu" class="nav-link block py-1 opacity-70" data-uz="Menyu" data-ru="Меню" data-en="Menu" onclick="toggleMob()">Menyu</a>
+    <a href="#reviews" class="nav-link block py-1 opacity-70" data-uz="Sharhlar" data-ru="Отзывы" data-en="Reviews" onclick="toggleMob()">Sharhlar</a>
+    <a href="#location" class="nav-link block py-1 opacity-70" data-uz="Manzil" data-ru="Адрес" data-en="Location" onclick="toggleMob()">Manzil</a>
+    <a href="tel:+998900000000" class="btn-primary inline-flex mt-2" style="padding:12px 28px;">
+      <span data-uz="Band qilish" data-ru="Забронировать" data-en="Reserve">Band qilish</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════ HERO -->
+<section class="hero-section" id="home">
+  <!-- Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Coffee rings decoration -->
+  <div class="coffee-ring" style="width:320px;height:320px;top:15%;right:8%;opacity:0.2;"></div>
+  <div class="coffee-ring" style="width:180px;height:180px;top:22%;right:14%;opacity:0.12;"></div>
+  <div class="coffee-ring" style="width:500px;height:500px;bottom:-100px;left:-120px;opacity:0.07;"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-14 pt-36 pb-24 relative z-10">
+    <div class="grid md:grid-cols-12 gap-0 items-center min-h-screen" style="min-height:calc(100vh - 9rem)">
+
+      <!-- Text -->
+      <div class="md:col-span-7 md:col-start-1">
+        <div class="label mb-8 fade-up">— Toshkent, Uzbekistan</div>
+
+        <h1 class="fade-up d1" style="font-family:'Cormorant Garamond',serif; font-size:clamp(3.2rem,8vw,7rem); font-weight:300; line-height:1.05; letter-spacing:-0.01em; color:var(--espresso);">
+          <span class="block" data-uz="Bir piyola" data-ru="Чашка" data-en="A cup of">Bir piyola</span>
+          <span class="block italic" style="color:var(--latte);" data-uz="qahva bilan" data-ru="кофе и" data-en="coffee and">qahva bilan</span>
+          <span class="block" data-uz="boshlanadigan kun." data-ru="новый день." data-en="a new morning.">boshlanadigan kun.</span>
+        </h1>
+
+        <p class="fade-up d2 mt-8 max-w-md" style="font-family:'Jost',sans-serif; font-weight:300; font-size:1rem; line-height:1.8; color:rgba(61,43,31,0.6);"
+           data-uz="Canella — shunchaki kafe emas. Bu yerdagi hamma narsa sizni dam olishga taklif qiladi: terassa, yumshoq yorug'lik, issiq qahva."
+           data-ru="Canella — больше чем кафе. Здесь всё создано для отдыха: терраса, мягкий свет, ароматный кофе."
+           data-en="Canella is more than a café. Everything here invites you to pause: a terrace, soft light, warm coffee.">
+          Canella — shunchaki kafe emas. Bu yerdagi hamma narsa sizni dam olishga taklif qiladi: terassa, yumshoq yorug'lik, issiq qahva.
+        </p>
+
+        <div class="fade-up d3 flex flex-wrap gap-4 mt-12">
+          <a href="tel:+998900000000" class="btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-uz="Joy band qilish" data-ru="Забронировать стол" data-en="Reserve a Table">Joy band qilish</span>
+          </a>
+          <a href="#menu" class="btn-ghost">
+            <span data-uz="Menyuni ko'rish" data-ru="Смотреть меню" data-en="View Menu">Menyuni ko'rish</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="fade-up d4 flex gap-10 mt-16 pt-10 border-t" style="border-color:rgba(200,168,130,0.25);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--espresso); line-height:1;">4.8</div>
+            <div class="flex gap-0.5 mt-1">
+              <span class="star text-sm">★</span><span class="star text-sm">★</span><span class="star text-sm">★</span><span class="star text-sm">★</span><span class="star text-sm">★</span>
+            </div>
+            <div class="label mt-1" style="font-size:0.58rem;" data-uz="322 sharh" data-ru="322 отзыва" data-en="322 Reviews">322 sharh</div>
+          </div>
+          <div style="width:1px; background:rgba(200,168,130,0.25);"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--espresso); line-height:1;">24/7</div>
+            <div class="label mt-2" style="font-size:0.58rem;" data-uz="Doim ochiq" data-ru="Всегда открыто" data-en="Always open">Doim ochiq</div>
+          </div>
+          <div style="width:1px; background:rgba(200,168,130,0.25);"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--espresso); line-height:1;">∞</div>
+            <div class="label mt-2" style="font-size:0.58rem;" data-uz="Qulay muhit" data-ru="Уютная атмосфера" data-en="Cozy ambiance">Qulay muhit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="md:col-span-5 md:col-start-8 mt-16 md:mt-0 fade-in d3 relative">
+        <!-- Main visual frame -->
+        <div style="background: linear-gradient(145deg, #D4B896 0%, #C8A882 40%, #A8845C 100%); border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%; aspect-ratio:3/4; position:relative; overflow:hidden; box-shadow: 0 40px 80px rgba(61,43,31,0.15);">
+          <!-- SVG interior of cup scene -->
+          <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full absolute inset-0">
+            <!-- Background warm wash -->
+            <rect width="320" height="420" fill="url(#bg_grad)"/>
+            <defs>
+              <radialGradient id="bg_grad" cx="50%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#EDD8BA" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#A8845C" stop-opacity="0.3"/>
+              </radialGradient>
+              <radialGradient id="cup_liq" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#6B3A1F"/>
+                <stop offset="100%" stop-color="#3D1C08"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Table surface -->
+            <ellipse cx="160" cy="330" rx="140" ry="25" fill="rgba(100,60,20,0.15)"/>
+            <rect x="20" y="310" width="280" height="110" rx="4" fill="url(#tbl)" opacity="0.7"/>
+            <defs>
+              <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C8955A"/>
+                <stop offset="100%" stop-color="#8B5C2A"/>
+              </linearGradient>
+            </defs>
+            <!-- Table grain lines -->
+            <path d="M20 320 Q100 315 200 322 Q260 318 300 320" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" fill="none"/>
+            <path d="M20 335 Q120 330 220 337 Q270 332 300 335" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+
+            <!-- Saucer -->
+            <ellipse cx="160" cy="308" rx="95" ry="18" fill="#E8D0B0"/>
+            <ellipse cx="160" cy="305" rx="92" ry="15" fill="#F0DEC0"/>
+            <ellipse cx="160" cy="303" rx="88" ry="12" fill="#E0C898"/>
+            <!-- Saucer rim -->
+            <ellipse cx="160" cy="303" rx="88" ry="12" fill="none" stroke="rgba(200,160,80,0.4)" stroke-width="1.5"/>
+
+            <!-- Cup body -->
+            <path d="M105 220 Q90 290 100 305 Q130 320 160 320 Q190 320 220 305 Q230 290 215 220 Z" fill="#F0DEC0"/>
+            <path d="M105 220 Q90 290 100 305 Q130 320 160 320 Q190 320 220 305 Q230 290 215 220 Z" fill="url(#cup_shad)" opacity="0.4"/>
+            <defs>
+              <linearGradient id="cup_shad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8B6040" stop-opacity="0.6"/>
+                <stop offset="40%" stop-color="transparent"/>
+                <stop offset="100%" stop-color="#8B6040" stop-opacity="0.3"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Cup rim ellipse -->
+            <ellipse cx="160" cy="222" rx="55" ry="14" fill="#E8D0B0"/>
+            <ellipse cx="160" cy="220" rx="54" ry="13" fill="#DCC090"/>
+            <!-- Coffee liquid surface -->
+            <ellipse cx="160" cy="220" rx="48" ry="11" fill="url(#cup_liq)"/>
+            <!-- Foam/crema detail -->
+            <ellipse cx="160" cy="219" rx="44" ry="9" fill="#6B4020" opacity="0.7"/>
+            <!-- Latte art heart -->
+            <path d="M148 216 Q152 210 160 216 Q168 210 172 216 Q172 222 160 228 Q148 222 148 216Z" fill="rgba(200,150,80,0.5)"/>
+            <path d="M154 213 Q160 208 166 213" stroke="rgba(220,180,100,0.6)" stroke-width="1.5" fill="none"/>
+
+            <!-- Handle -->
+            <path d="M215 248 Q245 248 245 268 Q245 288 215 285" stroke="#E0C898" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M215 248 Q240 248 240 268 Q240 284 215 285" stroke="rgba(139,96,64,0.3)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+            <!-- Spoon -->
+            <ellipse cx="218" cy="300" rx="14" ry="8" fill="#D4B060" transform="rotate(-25 218 300)"/>
+            <rect x="217" y="298" width="3" height="18" rx="1.5" fill="#C8A050" transform="rotate(-25 218 300)"/>
+
+            <!-- Steam -->
+            <path d="M148 200 Q143 185 149 170 Q155 157 149 143" stroke="rgba(247,240,230,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M160 195 Q155 178 162 163 Q169 150 162 136" stroke="rgba(247,240,230,0.35)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M172 200 Q167 183 174 168 Q180 155 173 141" stroke="rgba(247,240,230,0.3)" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+            <!-- Small plant -->
+            <rect x="58" y="255" width="6" height="55" rx="3" fill="#8B5C2A"/>
+            <ellipse cx="61" cy="255" rx="30" ry="20" fill="#4A7A40" opacity="0.85"/>
+            <ellipse cx="45" cy="265" rx="18" ry="12" fill="#5A8A4A" opacity="0.8"/>
+            <ellipse cx="76" cy="268" rx="16" ry="11" fill="#3D6A35" opacity="0.75"/>
+            <!-- Pot -->
+            <path d="M50 308 Q51 310 61 310 Q71 310 72 308 L69 285 Q61 283 53 285 Z" fill="#C87840"/>
+            <ellipse cx="61" cy="285" rx="8" ry="4" fill="#D48C50"/>
+
+            <!-- Canella brand tag on cup -->
+            <rect x="128" y="256" width="64" height="22" rx="4" fill="rgba(247,240,230,0.3)"/>
+            <text x="160" y="271" text-anchor="middle" font-family="serif" font-size="10" font-style="italic" fill="rgba(61,43,31,0.7)">canella</text>
+
+            <!-- Ambient warm glow -->
+            <ellipse cx="160" cy="180" rx="120" ry="80" fill="rgba(240,220,180,0.08)"/>
+            <!-- Soft light rays -->
+            <path d="M160 0 L160 130" stroke="rgba(255,240,200,0.06)" stroke-width="80"/>
+          </svg>
+        </div>
+
+        <!-- Floating pill: always open -->
+        <div class="absolute -left-8 top-1/3 fade-up d5" style="background:rgba(247,240,230,0.92); backdrop-filter:blur(12px); border:1px solid rgba(200,168,130,0.3); border-radius:50px; padding:12px 20px; box-shadow:0 12px 40px rgba(61,43,31,0.1); white-space:nowrap;">
+          <div class="flex items-center gap-3">
+            <div style="width:8px;height:8px;border-radius:50%;background:#4CAF50;box-shadow:0 0 0 3px rgba(76,175,80,0.2);"></div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);" data-uz="Hozir ochiq" data-ru="Открыто сейчас" data-en="Open now">Hozir ochiq</div>
+              <div class="label" style="font-size:0.55rem;" data-uz="24 soat, har kuni" data-ru="24 часа, каждый день" data-en="24 hrs, every day">24 soat, har kuni</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating pill -->
+        <div class="absolute -right-4 bottom-12 fade-up d6" style="background:var(--espresso); border-radius:50px; padding:12px 22px; box-shadow:0 12px 40px rgba(61,43,31,0.25);">
+          <div class="flex items-center gap-3">
+            <div class="flex gap-0.5">
+              <span class="star" style="font-size:0.8rem;">★</span><span class="star" style="font-size:0.8rem;">★</span><span class="star" style="font-size:0.8rem;">★</span><span class="star" style="font-size:0.8rem;">★</span><span class="star" style="font-size:0.8rem;">★</span>
+            </div>
+            <span style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; color:var(--cream);">4.8</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="flex flex-col items-center gap-2 mt-4 md:mt-0 pb-8">
+      <div class="label scroll-hint" style="font-size:0.58rem;" data-uz="Pastga aylantiring" data-ru="Прокрутите вниз" data-en="Scroll to explore">Pastga aylantiring</div>
+      <svg class="scroll-hint" width="16" height="20" viewBox="0 0 16 24" fill="none" stroke="rgba(61,43,31,0.35)" stroke-width="1.5">
+        <rect x="1" y="1" width="14" height="22" rx="7"/>
+        <circle cx="8" cy="8" r="2" fill="rgba(61,43,31,0.35)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ ATMOSPHERE -->
+<section id="atmosphere" class="patterned py-28 px-6 md:px-14 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <!-- Text -->
+      <div class="md:col-span-5 fade-up">
+        <div class="label mb-6" data-uz="Muhit haqida" data-ru="Об атмосфере" data-en="About ambiance">Muhit haqida</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:400; line-height:1.1; color:var(--espresso);"
+            data-uz="Terassa — shahardagi tinchlik orollari"
+            data-ru="Терраса — остров тишины в городе"
+            data-en="A terrace — an island of calm in the city">
+          Terassa — shahardagi tinchlik orollari
+        </h2>
+        <p class="mt-6" style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; line-height:1.9; color:rgba(61,43,31,0.6);"
+           data-uz="Canella'ning terrasi — er tanlamaydi. U yerda quyosh nuri qahva rangidagi devorlardan o'tib, har bir burchakka iliqlik baxsh etadi. Siz buni his qilasiz."
+           data-ru="Терраса Canella — место вне времени. Солнечный свет проникает сквозь кофейные стены, даря каждому уголку тепло. Вы это почувствуете."
+           data-en="Canella's terrace exists outside of time. Sunlight filters through the warm walls, lending warmth to every corner. You will feel it.">
+          Canella'ning terrasi — er tanlamaydi. U yerda quyosh nuri qahva rangidagi devorlardan o'tib, har bir burchakka iliqlik baxsh etadi. Siz buni his qilasiz.
+        </p>
+
+        <div class="mt-10 space-y-5">
+          <div class="flex gap-4 items-start">
+            <div style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(200,168,130,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);" data-uz="Tinch va xavfsiz muhit" data-ru="Тихая и безопасная атмосфера" data-en="Quiet and safe environment">Tinch va xavfsiz muhit</div>
+              <div style="font-size:0.8rem;font-weight:300;color:rgba(61,43,31,0.5);margin-top:2px;" data-uz="Shahar shovqinidan uzoqda" data-ru="Вдали от городского шума" data-en="Away from city noise">Shahar shovqinidan uzoqda</div>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(200,168,130,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);" data-uz="Ochiq terassa, tabiiy yorug'lik" data-ru="Открытая терраса с естественным освещением" data-en="Open terrace with natural light">Ochiq terassa, tabiiy yorug'lik</div>
+              <div style="font-size:0.8rem;font-weight:300;color:rgba(61,43,31,0.5);margin-top:2px;" data-uz="Yil davomida qulay" data-ru="Комфортно круглый год" data-en="Comfortable all year round">Yil davomida qulay</div>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(200,168,130,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);" data-uz="Yoqimli fon musiqa" data-ru="Мягкая фоновая музыка" data-en="Soft ambient music">Yoqimli fon musiqa</div>
+              <div style="font-size:0.8rem;font-weight:300;color:rgba(61,43,51,0.5);margin-top:2px;" data-uz="Jazz, lofi va klassik" data-ru="Джаз, лоу-фай и классика" data-en="Jazz, lofi and classics">Jazz, lofi va klassik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual collage -->
+      <div class="md:col-span-7 slide-right d2">
+        <div class="grid grid-cols-5 gap-4" style="height:520px;">
+          <!-- Large left -->
+          <div class="col-span-3 atm-frame" style="height:100%; background:linear-gradient(160deg,#D4B896,#A8845C); position:relative; border-radius:28px;">
+            <svg viewBox="0 0 280 520" fill="none" class="w-full h-full absolute inset-0">
+              <!-- Terrace scene -->
+              <rect width="280" height="520" fill="url(#terr_bg)"/>
+              <defs>
+                <linearGradient id="terr_bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C8A070"/>
+                  <stop offset="100%" stop-color="#8B5C30"/>
+                </linearGradient>
+              </defs>
+              <!-- Sky -->
+              <rect width="280" height="200" fill="rgba(255,230,180,0.25)"/>
+              <!-- Arch window -->
+              <path d="M60 30 Q60 0 140 0 Q220 0 220 30 L220 180 Q220 220 180 220 L100 220 Q60 220 60 180 Z" fill="rgba(255,245,220,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <!-- Window panes -->
+              <line x1="140" y1="0" x2="140" y2="220" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+              <line x1="60" y1="110" x2="220" y2="110" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+              <!-- Curtain left -->
+              <path d="M60 0 Q80 60 70 220" stroke="rgba(247,240,230,0.3)" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <!-- Curtain right -->
+              <path d="M220 0 Q200 60 210 220" stroke="rgba(247,240,230,0.25)" stroke-width="18" stroke-linecap="round" fill="none"/>
+
+              <!-- Floor -->
+              <rect x="0" y="340" width="280" height="180" fill="rgba(80,45,20,0.4)"/>
+              <!-- Floor tiles -->
+              <path d="M0 360 L280 360 M0 390 L280 390 M0 420 L280 420 M0 450 L280 450 M40 340 L40 520 M80 340 L80 520 M120 340 L120 520 M160 340 L160 520 M200 340 L200 520 M240 340 L240 520" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+              <!-- Round table -->
+              <ellipse cx="140" cy="345" rx="70" ry="18" fill="rgba(61,30,10,0.5)"/>
+              <ellipse cx="140" cy="335" rx="68" ry="16" fill="#C8955A"/>
+              <ellipse cx="140" cy="330" rx="66" ry="14" fill="#D4A068"/>
+              <rect x="132" y="345" width="16" height="60" rx="6" fill="#8B5C2A"/>
+
+              <!-- Two chairs -->
+              <rect x="80" y="355" width="36" height="28" rx="8" fill="#DEB07A"/>
+              <rect x="82" y="350" width="32" height="12" rx="4" fill="#C8955A"/>
+              <rect x="164" y="355" width="36" height="28" rx="8" fill="#DEB07A"/>
+              <rect x="166" y="350" width="32" height="12" rx="4" fill="#C8955A"/>
+
+              <!-- Cup on table -->
+              <ellipse cx="140" cy="328" rx="20" ry="7" fill="#F0DEC0"/>
+              <ellipse cx="140" cy="325" rx="18" ry="5.5" fill="#3D1C08" opacity="0.9"/>
+              <!-- Small vase/flower -->
+              <rect x="108" y="300" width="4" height="30" rx="2" fill="#7A9A50"/>
+              <ellipse cx="110" cy="298" rx="10" ry="8" fill="#E8A0A0" opacity="0.8"/>
+              <ellipse cx="103" cy="304" rx="7" ry="6" fill="#D47A7A" opacity="0.7"/>
+
+              <!-- Plants hanging -->
+              <path d="M0 0 Q10 30 5 80 Q2 110 8 150" stroke="#4A7A40" stroke-width="2" fill="none" opacity="0.6"/>
+              <ellipse cx="4" cy="50" rx="16" ry="10" fill="#5A8A4A" opacity="0.5" transform="rotate(20 4 50)"/>
+              <ellipse cx="7" cy="90" rx="14" ry="9" fill="#4A7A40" opacity="0.45" transform="rotate(-15 7 90)"/>
+              <path d="M280 20 Q268 50 274 100 Q278 130 272 170" stroke="#4A7A40" stroke-width="2" fill="none" opacity="0.5"/>
+              <ellipse cx="274" cy="60" rx="16" ry="10" fill="#5A8A4A" opacity="0.45" transform="rotate(-20 274 60)"/>
+
+              <!-- Warm light glow -->
+              <ellipse cx="140" cy="100" rx="100" ry="80" fill="rgba(255,220,150,0.07)"/>
+              <!-- Corner shadow vignette -->
+              <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+                <stop offset="70%" stop-color="transparent"/>
+                <stop offset="100%" stop-color="rgba(61,30,10,0.35)"/>
+              </radialGradient>
+              <rect width="280" height="520" fill="url(#vig)"/>
+
+              <!-- Canella label bottom -->
+              <text x="140" y="510" text-anchor="middle" font-family="serif" font-size="11" font-style="italic" fill="rgba(247,240,230,0.4)" letter-spacing="3">canella terrace</text>
+            </svg>
+          </div>
+
+          <!-- Right column: 2 stacked -->
+          <div class="col-span-2 flex flex-col gap-4" style="height:100%;">
+            <!-- Top -->
+            <div style="flex:1; background:linear-gradient(160deg,#E8D0B0,#C8A882); border-radius:24px; overflow:hidden; position:relative;">
+              <svg viewBox="0 0 200 240" fill="none" class="w-full h-full absolute inset-0">
+                <rect width="200" height="240" fill="url(#br_bg)"/>
+                <defs>
+                  <linearGradient id="br_bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#EDD8BA"/>
+                    <stop offset="100%" stop-color="#C8A070"/>
+                  </linearGradient>
+                </defs>
+                <!-- Breakfast plate -->
+                <ellipse cx="100" cy="140" rx="75" ry="20" fill="rgba(0,0,0,0.1)"/>
+                <ellipse cx="100" cy="130" rx="72" ry="18" fill="#F8F0E0"/>
+                <ellipse cx="100" cy="127" rx="68" ry="15" fill="#FAFAF0"/>
+                <!-- Croissant -->
+                <path d="M70 120 Q75 100 90 108 Q100 100 110 108 Q125 100 130 120 Q120 130 100 125 Q80 130 70 120Z" fill="#D4A050"/>
+                <path d="M72 118 Q80 105 92 112 Q100 105 108 112 Q120 105 128 118" stroke="#C09040" stroke-width="1.5" fill="none"/>
+                <!-- Egg -->
+                <ellipse cx="76" cy="132" rx="18" ry="15" fill="#FAFAD0"/>
+                <circle cx="76" cy="132" r="8" fill="#F4B020" opacity="0.9"/>
+                <!-- Berries -->
+                <circle cx="128" cy="120" r="6" fill="#E07070"/>
+                <circle cx="136" cy="128" r="5" fill="#D06060"/>
+                <circle cx="122" cy="130" r="5" fill="#C05050"/>
+                <!-- Fork & knife -->
+                <line x1="42" y1="100" x2="42" y2="165" stroke="#C8C0B0" stroke-width="2" stroke-linecap="round"/>
+                <path d="M38 100 Q38 115 42 118 Q46 115 46 100" stroke="#C8C0B0" stroke-width="1.5" fill="none"/>
+                <line x1="58" y1="100" x2="58" y2="165" stroke="#C8C0B0" stroke-width="2" stroke-linecap="round"/>
+                <path d="M55 100 L55 112 Q58 115 61 112 L61 100" stroke="#C8C0B0" stroke-width="1.5" fill="none"/>
+                <!-- Coffee cup small -->
+                <rect x="148" y="100" width="24" height="28" rx="5" fill="#F0DEC0"/>
+                <ellipse cx="160" cy="100" rx="12" ry="4" fill="#3D1C08" opacity="0.8"/>
+                <path d="M172 110 Q182 110 182 118 Q182 126 172 126" stroke="#DCC090" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <!-- Steam -->
+                <path d="M155 95 Q152 86 156 78" stroke="rgba(247,240,230,0.4)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <path d="M163 92 Q160 83 164 75" stroke="rgba(247,240,230,0.3)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <!-- Label -->
+                <text x="100" y="230" text-anchor="middle" font-family="serif" font-size="9" font-style="italic" fill="rgba(61,43,31,0.4)" letter-spacing="2">breakfast</text>
+              </svg>
+            </div>
+
+            <!-- Bottom -->
+            <div style="flex:1; background:linear-gradient(135deg,#3D2B1F,#5C4033); border-radius:24px; overflow:hidden; position:relative;">
+              <svg viewBox="0 0 200 240" fill="none" class="w-full h-full absolute inset-0">
+                <!-- Night scene / candle -->
+                <rect width="200" height="240" fill="#2A1810"/>
+                <!-- Stars -->
+                <circle cx="30" cy="25" r="1" fill="rgba(255,245,220,0.6)"/>
+                <circle cx="80" cy="15" r="1.5" fill="rgba(255,245,220,0.5)"/>
+                <circle cx="140" cy="30" r="1" fill="rgba(255,245,220,0.4)"/>
+                <circle cx="170" cy="18" r="1" fill="rgba(255,245,220,0.5)"/>
+                <circle cx="55" cy="45" r="0.5" fill="rgba(255,245,220,0.3)"/>
+                <circle cx="190" cy="50" r="1" fill="rgba(255,245,220,0.4)"/>
+                <circle cx="110" cy="10" r="0.5" fill="rgba(255,245,220,0.6)"/>
+                <!-- Candle glow -->
+                <ellipse cx="100" cy="160" rx="80" ry="60" fill="rgba(200,140,50,0.12)"/>
+                <ellipse cx="100" cy="150" rx="50" ry="40" fill="rgba(220,160,60,0.1)"/>
+                <!-- Table -->
+                <ellipse cx="100" cy="185" rx="75" ry="15" fill="rgba(200,168,130,0.15)"/>
+                <rect x="30" y="175" width="140" height="65" rx="4" fill="#1A1008"/>
+                <!-- Candle -->
+                <rect x="92" y="120" width="16" height="60" rx="4" fill="#F8F0E0"/>
+                <rect x="94" y="118" width="12" height="8" rx="2" fill="#E8D8C0"/>
+                <!-- Wick -->
+                <line x1="100" y1="118" x2="100" y2="108" stroke="#8B6040" stroke-width="1.5"/>
+                <!-- Flame -->
+                <path d="M97 108 Q95 98 100 90 Q105 98 103 108 Q102 112 100 110 Q98 112 97 108Z" fill="#F4A020"/>
+                <path d="M99 108 Q97 101 100 94 Q103 101 101 108 Q100.5 110 100 109 Q99.5 110 99 108Z" fill="#FFC840" opacity="0.8"/>
+                <ellipse cx="100" cy="92" rx="3" ry="4" fill="rgba(255,255,200,0.6)"/>
+                <!-- Candle drips -->
+                <path d="M92 140 Q88 148 90 155" stroke="#F8F0E0" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M108 135 Q112 143 111 152" stroke="#F8F0E0" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+                <!-- Wax pool -->
+                <ellipse cx="100" cy="180" rx="22" ry="7" fill="rgba(248,240,224,0.4)"/>
+                <!-- Wine glasses -->
+                <path d="M52 140 Q48 162 44 178 Q52 182 60 178 Q56 162 52 140Z" fill="rgba(255,200,80,0.2)" stroke="rgba(255,245,220,0.3)" stroke-width="1"/>
+                <ellipse cx="52" cy="178" rx="10" ry="4" fill="rgba(255,245,220,0.2)"/>
+                <line x1="52" y1="182" x2="52" y2="200" stroke="rgba(255,245,220,0.25)" stroke-width="1.5"/>
+                <ellipse cx="52" cy="200" rx="12" ry="4" fill="rgba(255,245,220,0.15)"/>
+                <path d="M148 140 Q144 162 140 178 Q148 182 156 178 Q152 162 148 140Z" fill="rgba(200,80,80,0.2)" stroke="rgba(255,245,220,0.3)" stroke-width="1"/>
+                <ellipse cx="148" cy="178" rx="10" ry="4" fill="rgba(255,245,220,0.2)"/>
+                <line x1="148" y1="182" x2="148" y2="200" stroke="rgba(255,245,220,0.25)" stroke-width="1.5"/>
+                <ellipse cx="148" cy="200" rx="12" ry="4" fill="rgba(255,245,220,0.15)"/>
+                <!-- Label -->
+                <text x="100" y="230" text-anchor="middle" font-family="serif" font-size="9" font-style="italic" fill="rgba(200,168,130,0.5)" letter-spacing="2">evening</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MENU -->
+<section id="menu" class="py-28 px-6 md:px-14" style="background:var(--cream);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-20">
+      <!-- Left col header -->
+      <div class="fade-up">
+        <div class="label mb-6" data-uz="Imzoli menyu" data-ru="Фирменное меню" data-en="Signature menu">Imzoli menyu</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:400; line-height:1.1; color:var(--espresso);"
+            data-uz="Har bir qoshiq — maroq" data-ru="Каждый глоток — удовольствие" data-en="Every sip — a pleasure">
+          Har bir qoshiq — maroq
+        </h2>
+        <p class="mt-5" style="font-size:0.9rem; font-weight:300; line-height:1.9; color:rgba(61,43,31,0.55); max-width:380px;"
+           data-uz="Klassikadan o'ziga xos narsalargacha — menyumiz siz bilan birga ertalab ham, tunda ham."
+           data-ru="От классики до авторских вкусов — наше меню с вами и утром, и ночью."
+           data-en="From classics to signatures — our menu is with you in the morning and at night.">
+          Klassikadan o'ziga xos narsalargacha — menyumiz siz bilan birga ertalab ham, tunda ham.
+        </p>
+
+        <!-- Decorative coffee cup SVG -->
+        <div class="mt-12 relative" style="height:200px;">
+          <svg viewBox="0 0 260 200" fill="none" class="w-full h-full">
+            <!-- Simple top-view cup -->
+            <ellipse cx="130" cy="110" rx="90" ry="80" fill="rgba(200,168,130,0.08)" stroke="rgba(200,168,130,0.2)" stroke-width="1"/>
+            <ellipse cx="130" cy="108" rx="72" ry="64" fill="rgba(200,168,130,0.06)" stroke="rgba(200,168,130,0.15)" stroke-width="1"/>
+            <ellipse cx="130" cy="106" rx="58" ry="52" fill="#3D1C08" opacity="0.85"/>
+            <!-- Latte art from top -->
+            <path d="M108 100 Q118 88 130 96 Q142 88 152 100 Q148 115 130 118 Q112 115 108 100Z" fill="rgba(200,150,80,0.35)"/>
+            <path d="M120 95 Q130 85 140 95" stroke="rgba(220,180,100,0.4)" stroke-width="2" fill="none"/>
+            <circle cx="130" cy="108" r="3" fill="rgba(220,180,100,0.3)"/>
+            <!-- Saucer ring -->
+            <ellipse cx="130" cy="112" rx="90" ry="20" fill="none" stroke="rgba(200,168,130,0.3)" stroke-width="1.5"/>
+            <!-- Handle -->
+            <path d="M218 95 Q248 95 248 112 Q248 128 218 128" stroke="rgba(200,168,130,0.35)" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <!-- Canella watermark -->
+            <text x="130" y="188" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" fill="rgba(200,168,130,0.3)" letter-spacing="4">canella</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Menu lists -->
+      <div class="slide-right d2">
+        <!-- Coffee -->
+        <div class="mb-8">
+          <div class="label mb-4" style="color:var(--espresso); opacity:0.4;" data-uz="Qahva" data-ru="Кофе" data-en="Coffee">Qahva</div>
+          <div class="menu-item fade-up d1">
+            <div><div class="menu-name" data-uz="Canella Latte" data-ru="Canella Latte" data-en="Canella Latte">Canella Latte</div><div class="menu-sub" data-uz="Uy sutli, lavanda" data-ru="Молочный, лаванда" data-en="House milk, lavender">Uy sutli, lavanda</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">28 000</div>
+          </div>
+          <div class="menu-item fade-up d2">
+            <div><div class="menu-name" data-uz="Flat White" data-ru="Флэт Уайт" data-en="Flat White">Flat White</div><div class="menu-sub" data-uz="Ikki espresso, krema" data-ru="Двойной эспрессо, крема" data-en="Double espresso, crema">Ikki espresso, krema</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">24 000</div>
+          </div>
+          <div class="menu-item fade-up d3">
+            <div><div class="menu-name" data-uz="Mazali Cappuccino" data-ru="Нежный Капуччино" data-en="Velvety Cappuccino">Mazali Cappuccino</div><div class="menu-sub" data-uz="Mikro-ko'pik, shirinli" data-ru="Микропена, сладкий" data-en="Micro-foam, sweet">Mikro-ko'pik, shirinli</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">22 000</div>
+          </div>
+          <div class="menu-item fade-up d4">
+            <div><div class="menu-name" data-uz="Qish Spice Latte" data-ru="Зимний Спайс Латте" data-en="Winter Spice Latte">Qish Spice Latte</div><div class="menu-sub" data-uz="Kanela, muskat, asal" data-ru="Корица, мускат, мёд" data-en="Cinnamon, nutmeg, honey">Kanela, muskat, asal</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">30 000</div>
+          </div>
+        </div>
+
+        <div class="soft-line mb-8"></div>
+
+        <!-- Food -->
+        <div class="mb-8">
+          <div class="label mb-4" style="color:var(--espresso); opacity:0.4;" data-uz="Taomlar" data-ru="Блюда" data-en="Food">Taomlar</div>
+          <div class="menu-item fade-up d1">
+            <div><div class="menu-name" data-uz="Frantsuz tosti" data-ru="Французский тост" data-en="French Toast">Frantsuz tosti</div><div class="menu-sub" data-uz="Brie, asal, yong'oq" data-ru="Бри, мёд, орехи" data-en="Brie, honey, walnuts">Brie, asal, yong'oq</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">48 000</div>
+          </div>
+          <div class="menu-item fade-up d2">
+            <div><div class="menu-name" data-uz="Shakshuka" data-ru="Шакшука" data-en="Shakshuka">Shakshuka</div><div class="menu-sub" data-uz="Pomidor, tuxum, ziravor" data-ru="Томат, яйцо, специи" data-en="Tomato, egg, spices">Pomidor, tuxum, ziravor</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">42 000</div>
+          </div>
+          <div class="menu-item fade-up d3">
+            <div><div class="menu-name" data-uz="Açaí Piyolasi" data-ru="Боул с Açaí" data-en="Açaí Bowl">Açaí Piyolasi</div><div class="menu-sub" data-uz="Granola, meva, kokos" data-ru="Гранола, фрукты, кокос" data-en="Granola, fruit, coconut">Granola, meva, kokos</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">55 000</div>
+          </div>
+          <div class="menu-item fade-up d4">
+            <div><div class="menu-name" data-uz="Avokado Tost" data-ru="Тост с Авокадо" data-en="Avocado Toast">Avokado Tost</div><div class="menu-sub" data-uz="Briosh, limon, ziravorlar" data-ru="Бриошь, лимон, травы" data-en="Brioche, lemon, herbs">Briosh, limon, ziravorlar</div></div>
+            <div class="menu-dots"></div>
+            <div class="menu-price">38 000</div>
+          </div>
+        </div>
+
+        <div class="soft-line mb-6"></div>
+        <a href="#" class="btn-ghost inline-flex" style="font-size:0.65rem;">
+          <span data-uz="To'liq menyuni ko'rish" data-ru="Полное меню" data-en="Full Menu">To'liq menyuni ko'rish</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ PERFECT FOR -->
+<section class="py-28 px-6 md:px-14" style="background:linear-gradient(160deg, #EDE3D3 0%, #E8DCC8 100%);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 fade-up">
+      <div class="label mb-5" data-uz="Maqsad" data-ru="Для чего" data-en="Perfect for">Maqsad</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:400; color:var(--espresso);"
+          data-uz="Canella kim uchun?" data-ru="Для кого Canella?" data-en="Who is Canella for?">
+        Canella kim uchun?
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <!-- Work -->
+      <div class="pfcard fade-up d1">
+        <div style="width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,rgba(200,168,130,0.2),rgba(200,168,130,0.08));display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1px solid rgba(200,168,130,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:500; color:var(--espresso); margin-bottom:8px;"
+            data-uz="Ish uchun" data-ru="Для работы" data-en="For Work">Ish uchun</h3>
+        <p style="font-size:0.78rem;font-weight:300;line-height:1.7;color:rgba(61,43,31,0.55);"
+           data-uz="Hür Wi-Fi, rozetka va tinch muhit. Laptop bilan keling."
+           data-ru="Бесплатный Wi-Fi, розетки и тишина. Берите ноутбук."
+           data-en="Free Wi-Fi, outlets and calm. Bring your laptop.">
+          Hür Wi-Fi, rozetka va tinch muhit. Laptop bilan keling.
+        </p>
+      </div>
+      <!-- Dates -->
+      <div class="pfcard fade-up d2">
+        <div style="width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,rgba(200,168,130,0.2),rgba(200,168,130,0.08));display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1px solid rgba(200,168,130,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:500; color:var(--espresso); margin-bottom:8px;"
+            data-uz="Uchrashuvlar" data-ru="Свидания" data-en="Dates">Uchrashuvlar</h3>
+        <p style="font-size:0.78rem;font-weight:300;line-height:1.7;color:rgba(61,43,31,0.55);"
+           data-uz="Sham yog'dusida, terassa — romantik kayfiyat kafolatlangan."
+           data-ru="Свечи, терраса — романтика гарантирована."
+           data-en="Candlelight, terrace — romance guaranteed.">
+          Sham yog'dusida, terassa — romantik kayfiyat kafolatlangan.
+        </p>
+      </div>
+      <!-- Relax -->
+      <div class="pfcard fade-up d3">
+        <div style="width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,rgba(200,168,130,0.2),rgba(200,168,130,0.08));display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1px solid rgba(200,168,130,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.6"><path d="M18 3a3 3 0 00-3 3v12a3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3H6a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3V6a3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3h12a3 3 0 003-3 3 3 0 00-3-3z"/></svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:500; color:var(--espresso); margin-bottom:8px;"
+            data-uz="Yengil dam olish" data-ru="Отдых" data-en="Relaxation">Yengil dam olish</h3>
+        <p style="font-size:0.78rem;font-weight:300;line-height:1.7;color:rgba(61,43,31,0.55);"
+           data-uz="Kitob, qahva, terassa. Dunyoni bir oz unut."
+           data-ru="Книга, кофе, терраса. Отвлекись от мира."
+           data-en="Book, coffee, terrace. Let the world pause.">
+          Kitob, qahva, terassa. Dunyoni bir oz unut.
+        </p>
+      </div>
+      <!-- Breakfast -->
+      <div class="pfcard fade-up d4">
+        <div style="width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,rgba(200,168,130,0.2),rgba(200,168,130,0.08));display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1px solid rgba(200,168,130,0.25);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.6"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:500; color:var(--espresso); margin-bottom:8px;"
+            data-uz="Nonushta" data-ru="Завтрак" data-en="Breakfast">Nonushta</h3>
+        <p style="font-size:0.78rem;font-weight:300;line-height:1.7;color:rgba(61,43,31,0.55);"
+           data-uz="Ertalab 24/7 — nonushta har doim tayyor. Kunni iliq boshlang."
+           data-ru="24/7 — завтрак всегда готов. Начните день тепло."
+           data-en="24/7 — breakfast always ready. Start your day warmly.">
+          Ertalab 24/7 — nonushta har doim tayyor. Kunni iliq boshlang.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ OPEN 24/7 -->
+<section class="always-section py-36 px-6 md:px-14 relative overflow-hidden">
+  <!-- Giant time -->
+  <div class="time-display left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" id="live-time">00:00</div>
+
+  <!-- Coffee rings decoration on dark bg -->
+  <div style="position:absolute;width:400px;height:400px;border-radius:50%;border:1px solid rgba(200,168,130,0.06);top:50%;left:20%;transform:translate(-50%,-50%);"></div>
+  <div style="position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(200,168,130,0.04);top:50%;left:20%;transform:translate(-50%,-50%);"></div>
+
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <div class="fade-in">
+      <div class="label mb-8" style="color:rgba(200,168,130,0.6);" data-uz="Doim sizning hizmatda" data-ru="Всегда к вашим услугам" data-en="Always at your service">Doim sizning hizmatda</div>
+    </div>
+
+    <h2 class="fade-up" style="font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,10vw,8rem); font-weight:300; color:var(--cream); line-height:1; letter-spacing:-0.02em;"
+        data-uz="24 soat, 7 kun" data-ru="24 часа, 7 дней" data-en="24 hours, 7 days">
+      24 soat, 7 kun
+    </h2>
+
+    <p class="fade-up d2 mt-8 mx-auto" style="font-size:1rem;font-weight:300;line-height:1.9;color:rgba(247,240,230,0.5);max-width:480px;"
+       data-uz="Tun o'rtasida qahva, tongda nonushta, bahor kechki ovqat — biz doim yoqimizda. Canella hech qachon yopilmaydi."
+       data-ru="Кофе в полночь, завтрак на рассвете, ужин весной — мы всегда рядом. Canella никогда не закрывается."
+       data-en="Coffee at midnight, breakfast at dawn, spring dinner — we are always here. Canella never closes.">
+      Tun o'rtasida qahva, tongda nonushta, bahor kechki ovqat — biz doim yoqimizda. Canella hech qachon yopilmaydi.
+    </p>
+
+    <div class="fade-up d3 flex flex-wrap gap-5 justify-center mt-14">
+      <div class="flex items-center gap-3 px-6 py-3 rounded-full" style="border:1px solid rgba(200,168,130,0.2);background:rgba(200,168,130,0.06);">
+        <div style="width:6px;height:6px;border-radius:50%;background:#4CAF50;box-shadow:0 0 0 3px rgba(76,175,80,0.2);"></div>
+        <span style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.8rem;color:rgba(247,240,230,0.7);letter-spacing:0.1em;" data-uz="Hozir ochiq" data-ru="Сейчас открыто" data-en="Open right now">Hozir ochiq</span>
+      </div>
+      <a href="tel:+998900000000" class="flex items-center gap-3 px-6 py-3 rounded-full" style="border:1px solid rgba(200,168,130,0.25);background:rgba(200,168,130,0.08);text-decoration:none;transition:all 0.3s ease;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(200,168,130,0.8)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        <span style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.8rem;color:rgba(200,168,130,0.8);letter-spacing:0.1em;">+998 90 000 00 00</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ REVIEWS -->
+<section id="reviews" class="py-28 px-6 md:px-14" style="background:var(--cream);">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <div class="fade-up">
+        <div class="label mb-5" data-uz="Mehmonlar haqida" data-ru="Голос гостей" data-en="Guests say">Mehmonlar haqida</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:400; color:var(--espresso);"
+            data-uz="Ular so'zlar bilan aytishadi" data-ru="Они говорят словами" data-en="They say it in words">
+          Ular so'zlar bilan aytishadi
+        </h2>
+      </div>
+      <!-- Slider controls -->
+      <div class="flex items-center gap-6 fade-up d2">
+        <button onclick="prevSlide()" class="w-11 h-11 rounded-full flex items-center justify-center cursor-none" style="border:1px solid rgba(61,43,31,0.15);transition:all 0.3s ease;" onmouseenter="this.style.borderColor='var(--espresso)'" onmouseleave="this.style.borderColor='rgba(61,43,31,0.15)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--espresso)" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="flex gap-2" id="rdots">
+          <div class="rdot active"></div>
+          <div class="rdot"></div>
+          <div class="rdot"></div>
+        </div>
+        <button onclick="nextSlide()" class="w-11 h-11 rounded-full flex items-center justify-center cursor-none" style="border:1px solid rgba(61,43,31,0.15);transition:all 0.3s ease;" onmouseenter="this.style.borderColor='var(--espresso)'" onmouseleave="this.style.borderColor='rgba(61,43,31,0.15)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--espresso)" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slider -->
+    <div class="overflow-hidden rounded-3xl fade-in d2">
+      <div id="reviews-track" style="display:flex;">
+        <!-- Review 1 -->
+        <div class="review-slide" style="min-width:100%">
+          <div class="review-inner">
+            <div class="quote-mark">"</div>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:300; line-height:1.6; color:var(--espresso); margin-top:-20px;"
+               data-uz="Canella mening kundalik sehrimga aylandi. Har tong shu yerga kelaman — qahva, tinch muhit va iltifotli xizmat. Toshkentda bunday joy kam."
+               data-ru="Canella стала моей утренней магией. Каждое утро прихожу сюда — кофе, тишина и добрый сервис. Таких мест в Ташкенте немного."
+               data-en="Canella has become my morning magic. Every morning I come here — coffee, calm, and kind service. There are few places like this in Tashkent.">
+              Canella mening kundalik sehrimga aylandi. Har tong shu yerga kelaman — qahva, tinch muhit va iltifotli xizmat. Toshkentda bunday joy kam.
+            </p>
+            <div class="flex items-center justify-between mt-10">
+              <div class="flex items-center gap-4">
+                <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#D4B896,#A8845C);display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; color:var(--cream);">L</span>
+                </div>
+                <div>
+                  <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);">Laylo Yusupova</div>
+                  <div class="label" style="font-size:0.58rem; margin-top:2px;" data-uz="3 kun oldin" data-ru="3 дня назад" data-en="3 days ago">3 kun oldin</div>
+                </div>
+              </div>
+              <div class="flex gap-1"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div class="review-slide" style="min-width:100%">
+          <div class="review-inner">
+            <div class="quote-mark">"</div>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:300; line-height:1.6; color:var(--espresso); margin-top:-20px;"
+               data-uz="Tun yarimi soat 2 da bu yerga keldim — hamma narsa tayyor. Issiq qahva, iliq muhit, mehribon xodimlar. 24/7 ochiq degan narsa rostdan ham rost ekan."
+               data-ru="Пришла сюда в 2 ночи — всё готово. Горячий кофе, тепло, добрые сотрудники. То, что работает 24/7 — это правда."
+               data-en="I came here at 2 AM — everything was ready. Hot coffee, warmth, kind staff. The 24/7 thing is very real.">
+              Tun yarimi soat 2 da bu yerga keldim — hamma narsa tayyor. Issiq qahva, iliq muhit, mehribon xodimlar. 24/7 ochiq degan narsa rostdan ham rost ekan.
+            </p>
+            <div class="flex items-center justify-between mt-10">
+              <div class="flex items-center gap-4">
+                <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#8B5C2A,#6B4020);display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; color:var(--cream);">A</span>
+                </div>
+                <div>
+                  <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);">Alisher Xo'jayev</div>
+                  <div class="label" style="font-size:0.58rem; margin-top:2px;" data-uz="1 hafta oldin" data-ru="Неделю назад" data-en="1 week ago">1 hafta oldin</div>
+                </div>
+              </div>
+              <div class="flex gap-1"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div class="review-slide" style="min-width:100%">
+          <div class="review-inner">
+            <div class="quote-mark">"</div>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:300; line-height:1.6; color:var(--espresso); margin-top:-20px;"
+               data-uz="Do'stim tavsiya qildi. Birinchi tashrif — va men muxlisiga aylandim. Terassa juda chiroyli, qahva mazali, xizmat — a'lo. Har safar yangi narsani sinab ko'raman."
+               data-ru="Друг посоветовал. Первый визит — и я стала поклонницей. Терраса прекрасна, кофе вкусный, сервис отличный. Каждый раз пробую что-то новое."
+               data-en="A friend recommended it. First visit — and I became a fan. The terrace is beautiful, coffee is great, service is excellent. Each time I try something new.">
+              Do'stim tavsiya qildi. Birinchi tashrif — va men muxlisiga aylandim. Terassa juda chiroyli, qahva mazali, xizmat — a'lo. Har safar yangi narsani sinab ko'raman.
+            </p>
+            <div class="flex items-center justify-between mt-10">
+              <div class="flex items-center gap-4">
+                <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#C8A882,#A8845C);display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; color:var(--espresso);">M</span>
+                </div>
+                <div>
+                  <div style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; color:var(--espresso);">Muazzam Rahimova</div>
+                  <div class="label" style="font-size:0.58rem; margin-top:2px;" data-uz="2 kun oldin" data-ru="2 дня назад" data-en="2 days ago">2 kun oldin</div>
+                </div>
+              </div>
+              <div class="flex gap-1"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:0.4">★</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ LOCATION -->
+<section id="location" class="py-28 px-6 md:px-14 patterned">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <!-- Map -->
+    <div class="map-wrap fade-up" style="height:420px;">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5992.877!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE3JzU4LjIiTiA2OcKwMTQnMjQuNCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s"
+        width="100%" height="100%"
+        style="border:0; filter: saturate(0.6) sepia(0.2);"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Canella café location Tashkent"
+        aria-label="Google Maps — Canella Café location in Tashkent">
+      </iframe>
+    </div>
+
+    <!-- Info -->
+    <div class="slide-right">
+      <div class="label mb-6" data-uz="Bizni toping" data-ru="Найдите нас" data-en="Find us">Bizni toping</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:400; color:var(--espresso); line-height:1.1;"
+          data-uz="Toshkent qalbida, sizni kutib" data-ru="В сердце Ташкента, ждём вас" data-en="In the heart of Tashkent, waiting for you">
+        Toshkent qalbida, sizni kutib
+      </h2>
+
+      <div class="mt-10 space-y-6">
+        <div class="flex gap-4">
+          <div style="width:36px;height:36px;border-radius:12px;border:1px solid rgba(200,168,130,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:500; color:var(--espresso);" data-uz="Manzil" data-ru="Адрес" data-en="Address">Manzil</div>
+            <div style="font-size:0.85rem;font-weight:300;color:rgba(61,43,31,0.6);margin-top:3px;line-height:1.6;">Mirzo Ulug'bek ko'chasi, 14<br>Toshkent, Uzbekistan</div>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div style="width:36px;height:36px;border-radius:12px;border:1px solid rgba(200,168,130,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:500; color:var(--espresso);" data-uz="Telefon" data-ru="Телефон" data-en="Phone">Telefon</div>
+            <a href="tel:+998900000000" style="font-size:0.85rem;font-weight:300;color:rgba(61,43,31,0.6);margin-top:3px;display:block;text-decoration:none;transition:color 0.2s;" onmouseenter="this.style.color='var(--espresso)'" onmouseleave="this.style.color='rgba(61,43,31,0.6)'">+998 90 000 00 00</a>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div style="width:36px;height:36px;border-radius:12px;border:1px solid rgba(200,168,130,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--latte)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:500; color:var(--espresso);" data-uz="Ish vaqti" data-ru="Часы работы" data-en="Hours">Ish vaqti</div>
+            <div style="font-size:0.85rem;font-weight:300;color:rgba(61,43,31,0.6);margin-top:3px;" data-uz="24 soat / 7 kun — doim ochiq" data-ru="24 часа / 7 дней — всегда открыто" data-en="24 hours / 7 days — always open">24 soat / 7 kun — doim ochiq</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex gap-4">
+        <a href="https://maps.google.com/?q=Tashkent+Mirzo+Ulugbek+14" target="_blank" rel="noopener" class="btn-primary" style="font-size:0.65rem; padding:12px 28px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-uz="Yo'nalish" data-ru="Маршрут" data-en="Get Directions">Yo'nalish</span>
+        </a>
+        <div class="flex gap-3">
+          <a href="#" class="soc" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16.5 6.866a2.012 2.012 0 00.06 3.757l3.63 1.323 1.98 6.028a.5.5 0 00.892.161l2.72-3.12 4.15 3.237a.5.5 0 00.795-.34l2.72-17.11a.497.497 0 00-.425-.617z"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ CTA FINAL -->
+<section style="background:linear-gradient(160deg,#3D2B1F 0%,#5C4033 100%); padding:120px 24px; text-align:center; position:relative; overflow:hidden;">
+  <!-- Subtle blobs -->
+  <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(200,168,130,0.06);top:-100px;left:-100px;filter:blur(80px);"></div>
+  <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(200,168,130,0.05);bottom:-60px;right:-60px;filter:blur(60px);"></div>
+
+  <div class="max-w-2xl mx-auto relative z-10 fade-up">
+    <div class="label mb-8" style="color:rgba(200,168,130,0.5);" data-uz="Sizni kutamiz" data-ru="Ждём вас" data-en="We await you">Sizni kutamiz</div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,7vw,5.5rem); font-weight:300; color:var(--cream); line-height:1.1; letter-spacing:-0.01em;"
+        data-uz="Bugun keling. Hech qachon vaqt yo'q deb aytmang."
+        data-ru="Приходите сегодня. Никогда не говорите, что нет времени."
+        data-en="Come today. Never say there is no time.">
+      Bugun keling. Hech qachon vaqt yo'q deb aytmang.
+    </h2>
+    <p class="mt-6 d2" style="font-size:0.9rem;font-weight:300;line-height:1.9;color:rgba(247,240,230,0.45);max-width:380px;margin:24px auto 0;"
+       data-uz="Issiq qahva va qulay o'rindiq sizni kutmoqda — 24 soat, har kuni."
+       data-ru="Тёплый кофе и мягкое кресло ждут вас — 24 часа, каждый день."
+       data-en="A warm coffee and a soft seat await you — 24 hours, every day.">
+      Issiq qahva va qulay o'rindiq sizni kutmoqda — 24 soat, har kuni.
+    </p>
+    <div class="flex flex-wrap gap-5 justify-center mt-12">
+      <a href="tel:+998900000000" class="btn-primary" style="background:var(--cream);color:var(--espresso);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        <span data-uz="Qo'ng'iroq qiling" data-ru="Позвонить" data-en="Call Us">Qo'ng'iroq qiling</span>
+      </a>
+      <a href="#menu" class="btn-ghost" style="border-color:rgba(247,240,230,0.2);color:rgba(247,240,230,0.7);"
+         onmouseenter="this.style.borderColor='rgba(247,240,230,0.5)';this.style.color='rgba(247,240,230,0.9)'"
+         onmouseleave="this.style.borderColor='rgba(247,240,230,0.2)';this.style.color='rgba(247,240,230,0.7)'">
+        <span data-uz="Menyu" data-ru="Меню" data-en="Menu">Menyu</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ FOOTER -->
+<footer style="background:#2A1810; padding:40px 24px; border-top:1px solid rgba(200,168,130,0.1);">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:400; letter-spacing:0.12em; color:rgba(247,240,230,0.6);">CANELLA</div>
+    <div style="font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:300; letter-spacing:0.12em; color:rgba(247,240,230,0.25);">
+      © 2025 Canella Café · Tashkent · <span data-uz="Barcha huquqlar himoyalangan" data-ru="Все права защищены" data-en="All rights reserved">Barcha huquqlar himoyalangan</span>
+    </div>
+    <div class="flex gap-4">
+      <a href="#" class="soc" style="width:34px;height:34px;border-color:rgba(200,168,130,0.15);color:rgba(247,240,230,0.3);" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" class="soc" style="width:34px;height:34px;border-color:rgba(200,168,130,0.15);color:rgba(247,240,230,0.3);" aria-label="Telegram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16.5 6.866a2.012 2.012 0 00.06 3.757l3.63 1.323 1.98 6.028a.5.5 0 00.892.161l2.72-3.12 4.15 3.237a.5.5 0 00.795-.34l2.72-17.11a.497.497 0 00-.425-.617z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .pfcard, .menu-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+// ── Sticky nav
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up, .fade-in, .slide-left, .slide-right').forEach(el => observer.observe(el));
+
+// ── Mobile nav
+function toggleMob() {
+  document.getElementById('mob-menu').classList.toggle('open');
+}
+
+// ── Language switcher
+function setLang(lang) {
+  document.querySelectorAll('[data-uz], [data-ru], [data-en]').forEach(el => {
+    const txt = el.getAttribute('data-' + lang);
+    if (txt) el.textContent = txt;
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase().trim() === lang);
+  });
+  document.documentElement.lang = lang === 'uz' ? 'uz' : lang === 'ru' ? 'ru' : 'en';
+}
+
+// ── Live clock for 24/7 section
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const el = document.getElementById('live-time');
+  if (el) el.textContent = h + ':' + m;
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+// ── Reviews slider
+let slide = 0;
+const total = 3;
+function goSlide(n) {
+  slide = (n + total) % total;
+  document.getElementById('reviews-track').style.transform = `translateX(-${slide * 100}%)`;
+  document.querySelectorAll('.rdot').forEach((d,i) => {
+    d.classList.toggle('active', i === slide);
+  });
+}
+function nextSlide() { goSlide(slide + 1); }
+function prevSlide() { goSlide(slide - 1); }
+
+// Auto-advance reviews
+setInterval(nextSlide, 6000);
+
+// Touch swipe for slider
+let touchStartX = 0;
+const track = document.getElementById('reviews-track');
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (dx < -50) nextSlide();
+  if (dx > 50) prevSlide();
+});
+
+// ── Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
